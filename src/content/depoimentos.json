@@ -1,0 +1,26 @@
+[
+ {
+  "id": "depoimento-1",
+  "status": "publicado",
+  "nome": "Gustavo Costa",
+  "contexto": "Projeto de rotulagem",
+  "texto": "O projeto de rotulagem foi FUNDAMENTAL para o crescimento da nossa marca. A reforma (na marca) possibilitou um aumento das nossas vendas e até parcerias com vitrines de maior porte.",
+  "autorizado": "A confirmar"
+ },
+ {
+  "id": "depoimento-2",
+  "status": "publicado",
+  "nome": "Gilson Cardoso",
+  "contexto": "Desenvolvimento de produto",
+  "texto": "Foi um grande projeto de desenvolvimento de produto! A equipe de projetistas tratou do meu problema com cuidado e excelência, foram atenciosos. Atendimento de ótima qualidade.",
+  "autorizado": "A confirmar"
+ },
+ {
+  "id": "depoimento-3",
+  "status": "publicado",
+  "nome": "Wanusa Santos",
+  "contexto": "Ello Atacadão",
+  "texto": "Tivemos resultados positivos sim, ajudou muito a nos comunicar na empresa de forma que todo o grupo tenha a mesma visão, estamos aos poucos implementando as ideias geradas em nossos encontros.",
+  "autorizado": "A confirmar"
+ }
+]

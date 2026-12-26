@@ -1,9 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { PostCard } from "@/components/blog";
+import { PostCard } from "@/components/sections/blog";
 import { Button } from "@/components/ui";
-import { areaOfCategory, posts, type Area } from "@/lib/site";
+import { areaOfCategory, posts, type Area } from "@/server/site";
 
 export function AreaPage({ area }: { area: Area }) {
   const reads = posts.filter((p) => areaOfCategory[p.category.slug] === area.slug).slice(0, 3);

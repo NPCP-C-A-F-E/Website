@@ -1,0 +1,18 @@
+[
+ {
+  "id": "equipe",
+  "status": "publicado",
+  "titulo": "Projetos de engenharia em Salvador",
+  "frase": "A empresa júnior do SENAI CIMATEC já fez mais de 150 projetos, de análise de água a sistemas web.",
+  "imagem": "/img/banner-equipe.webp",
+  "alt": "Doze membros da CIMATEC jr de camisa azul, lado a lado"
+ },
+ {
+  "id": "qualidade",
+  "status": "publicado",
+  "titulo": "Qualidade e transparência",
+  "frase": "Em cada etapa do projeto, do primeiro contato à entrega.",
+  "imagem": "/img/banner-qualidade.webp",
+  "alt": "Cinco membros da CIMATEC jr abraçados, sorrindo"
+ }
+]

@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { kinds } from "@/lib/admin-kinds";
-import { day, isOpen, merge, money, roles, showDay, stages, useAdmin, type Item, type Lead } from "@/lib/admin-store";
+import { kinds } from "@/lib/admin/kinds";
+import { day, isOpen, money, roles, showDay, stages, useAdmin, type Item, type Lead } from "@/lib/admin/store";
 import { areas } from "@/lib/content";
 import { PageTitle, primary } from "./shell";
 
@@ -19,7 +19,7 @@ function Bars({ rows }: { rows: [string, number][] }) {
 }
 const card = "rounded-2xl bg-white p-5 lg:p-6";
 
-export function Overview({ seeds }: { seeds: Record<string, Item[]> }) {
+export function Overview({ seeds }: { seeds: Record<string, Pick<Item, "id" | "status">[]> }) {
   const s = useAdmin();
   if (!s?.perfil) return null;
   const can = roles[s.perfil].can;
@@ -58,7 +58,7 @@ export function Overview({ seeds }: { seeds: Record<string, Item[]> }) {
           <h2 id="cont" className="text-lg">Conteúdo do site</h2>
           <ul className="mt-2 grid gap-x-8 sm:grid-cols-2 xl:grid-cols-4">
             {Object.entries(kinds).map(([k, v]) => {
-              const list = merge(seeds[k] ?? [], s.conteudo[k]);
+              const list = seeds[k] ?? [];
               const drafts = list.filter((i) => i.status === "rascunho").length;
               return <li key={k}><Link href={`/admin/conteudo/${k}`} className="flex min-h-12 items-center justify-between gap-3 border-b-2 border-navy/8 font-bold text-navy hover:text-red">{v.name}<span className="text-[0.9375rem]">{list.length}{drafts > 0 && `, ${drafts} em rascunho`}</span></Link></li>;
             })}

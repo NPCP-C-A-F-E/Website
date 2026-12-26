@@ -4,9 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { kinds } from "@/lib/admin-kinds";
-import { dropSamples, enter, reset, roles, useAdmin, type Role } from "@/lib/admin-store";
-import { Arrow } from "../ui";
+import { kinds } from "@/lib/admin/kinds";
+import { dropSamples, enter, reset, roles, useAdmin, type Role } from "@/lib/admin/store";
+import { Arrow } from "@/components/ui";
+import { OldEdits } from "./old-edits";
 
 export const btn = "inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-full px-4 text-[0.9375rem] font-bold transition-colors disabled:opacity-40";
 export const primary = `${btn} bg-red text-white hover:bg-red-2`;
@@ -83,13 +84,14 @@ export function Shell({ children }: { children: ReactNode }) {
       </aside>
       <div className="min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b-2 border-navy/10 bg-white px-5 py-2 text-[0.875rem] text-navy lg:px-8">
-          <p><strong>Demonstração.</strong> Tudo fica salvo só neste navegador e ainda não altera o site.</p>
+          <p><strong>Painel de teste.</strong> O conteúdo que você salva muda o site neste computador. Os pedidos e a equipe ficam só neste navegador.</p>
           <div className="flex gap-5">
             {can.includes("pedidos") && s.leads.some((l) => l.exemplo) && <button type="button" onClick={() => { if (confirm("Apagar todos os pedidos de exemplo?")) dropSamples(); }} className="min-h-8 font-bold underline underline-offset-4">Apagar exemplos</button>}
-            {can.includes("equipe") && <button type="button" onClick={() => { if (confirm("Voltar tudo ao começo? As suas edições e os pedidos deste navegador serão apagados.")) reset(); }} className="min-h-8 font-bold underline underline-offset-4">Recomeçar</button>}
+            {can.includes("equipe") && <button type="button" onClick={() => { if (confirm("Voltar os pedidos e a equipe ao começo? O conteúdo do site não muda.")) reset(); }} className="min-h-8 font-bold underline underline-offset-4">Recomeçar</button>}
           </div>
         </div>
         <div className="px-5 py-6 lg:px-8 lg:py-8">
+          {can.includes("conteudo") && <OldEdits />}
           {allowed ? children : <><PageTitle title="Sem acesso" /><p>O perfil {roles[s.perfil].name} não abre esta parte do painel.</p></>}
         </div>
       </div>

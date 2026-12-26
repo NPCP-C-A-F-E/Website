@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { Directors } from "@/components/directors";
+import { Directors } from "@/components/sections/directors";
 import { Gear } from "@/components/ui";
+import { directors } from "@/server/site";
 import { YOUTUBE, mej, mission, values, vision } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -67,7 +68,7 @@ export default function Sobre() {
         </div>
       </section>
 
-      <section aria-labelledby="diretoria-t" className="section bg-paper"><Directors /></section>
+      <section aria-labelledby="diretoria-t" className="section bg-paper"><Directors people={directors} /></section>
     </>
   );
 }

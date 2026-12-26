@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { PostList } from "@/components/blog";
-import { categories, posts } from "@/lib/site";
+import { PostList } from "@/components/sections/blog";
+import { categories, posts } from "@/server/site";
 
 export function CategoryNav({ active }: { active?: string }) {
   const look = (on: boolean) => `inline-flex min-h-11 items-center whitespace-nowrap border-b-3 px-1 text-[0.9375rem] font-bold transition-colors ${on ? "border-red text-navy" : "border-transparent text-body hover:text-red"}`;

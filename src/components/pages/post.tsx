@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { PostCard } from "@/components/blog";
+import { PostCard } from "@/components/sections/blog";
 import { Button } from "@/components/ui";
-import { areaOfCategory, areas, postBody, posts, type Post } from "@/lib/site";
+import { areaOfCategory, areas, postBody, posts, type Post } from "@/server/site";
 
 export function PostPage({ post }: { post: Post }) {
   const { html, toc } = postBody(post.slug);

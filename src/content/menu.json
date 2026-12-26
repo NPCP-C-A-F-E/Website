@@ -1,0 +1,134 @@
+[
+ {
+  "slug": "construcao-civil-e-arquitetura",
+  "name": "Construção Civil e Arquitetura",
+  "services": [
+   {
+    "name": "Projeto Arquitetônico",
+    "slug": "projeto-arquitetura"
+   },
+   {
+    "name": "Design de Interiores",
+    "slug": "design-de-interiores"
+   },
+   {
+    "name": "Layout 3D e Renderização",
+    "slug": "layout-3d-e-renderizacao"
+   },
+   {
+    "name": "Levantamento Cadastral",
+    "slug": "levantamento-cadastral"
+   }
+  ]
+ },
+ {
+  "slug": "quimica-ambiental-e-alimentos",
+  "name": "Química, Ambiental e Alimentos",
+  "services": [
+   {
+    "name": "Análise de Água",
+    "slug": "analise-de-agua"
+   },
+   {
+    "name": "Análises Químicas",
+    "slug": "analises-quimicas"
+   },
+   {
+    "name": "Rotulagem",
+    "slug": "rotulagem"
+   },
+   {
+    "name": "Boas Práticas de Fabricação",
+    "slug": "boas-praticas-de-fabricacao"
+   },
+   {
+    "name": "Consultoria em Engenharia Química",
+    "slug": "consultoria-em-engenharia-quimica"
+   },
+   {
+    "name": "Resíduos Sólidos (PGRS)",
+    "slug": "plano-de-gerenciamento-de-residuos-solidos-pgrs"
+   }
+  ]
+ },
+ {
+  "slug": "eletrica-e-energia-solar",
+  "name": "Elétrica e Energia Solar",
+  "services": [
+   {
+    "name": "Instalações Elétricas",
+    "slug": "projeto-de-instalacoes-eletricas"
+   },
+   {
+    "name": "Sistemas Fotovoltaicos",
+    "slug": "projeto-de-sistemas-fotovoltaicos"
+   }
+  ]
+ },
+ {
+  "slug": "projetos-mecanicos",
+  "name": "Projetos Mecânicos",
+  "services": [
+   {
+    "name": "Modelagem 2D",
+    "slug": "modelagem-2d"
+   },
+   {
+    "name": "Modelagem 3D",
+    "slug": "modelagem-3d"
+   },
+   {
+    "name": "Desenvolvimento de Produtos",
+    "slug": "desenvolvimento-de-produtos"
+   }
+  ]
+ },
+ {
+  "slug": "gestao-e-desenvolvimento-de-negocios",
+  "name": "Gestão e Desenvolvimento de Negócios",
+  "services": [
+   {
+    "name": "Plano de Negócios",
+    "slug": "plano-de-negocios"
+   },
+   {
+    "name": "Estudo de Viabilidade",
+    "slug": "estudo-de-viabilidade"
+   },
+   {
+    "name": "Planejamento Estratégico",
+    "slug": "planejamento-estrategico"
+   },
+   {
+    "name": "Planejamento Financeiro",
+    "slug": "planejamento-financeiro"
+   },
+   {
+    "name": "Plano de Marketing",
+    "slug": "plano-de-marketing"
+   },
+   {
+    "name": "Dashboard Empresarial",
+    "slug": "dashboard-empresarial"
+   }
+  ]
+ },
+ {
+  "slug": "tecnologia-e-software",
+  "name": "Tecnologia e Software",
+  "services": [
+   {
+    "name": "Sistemas Web",
+    "slug": "sistemas-web"
+   },
+   {
+    "name": "Desenvolvimento de Websites",
+    "slug": "desenvolvimento-de-websites"
+   },
+   {
+    "name": "Aplicativos Móveis",
+    "slug": "aplicativos-moveis"
+   }
+  ]
+ }
+]

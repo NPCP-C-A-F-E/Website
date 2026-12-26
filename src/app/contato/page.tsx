@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { QuoteForm } from "@/components/interactive";
+import { QuoteForm } from "@/components/sections/interactive";
 import { Gear } from "@/components/ui";
 import { INSTAGRAM, LINKEDIN, PHONES, YOUTUBE, steps } from "@/lib/content";
 

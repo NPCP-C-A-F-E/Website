@@ -1,6 +1,7 @@
 """Lê a cópia do site atual (../cimatecjr.com.br) e gera src/content/*.json e public/media/*.webp.
 Uso, na pasta site:  python scripts/extrair.py"""
 import base64, csv, html, io, json, re, hashlib, urllib.request
+if "--apagar-edicoes" not in __import__("sys").argv: raise SystemExit("Parei: isto refaz src/content a partir do site antigo e apaga o que foi editado no painel. Para seguir mesmo assim, use --apagar-edicoes.")
 from concurrent.futures import ThreadPoolExecutor
 from html.parser import HTMLParser
 from pathlib import Path

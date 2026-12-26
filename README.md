@@ -39,16 +39,40 @@ O wireframe do projeto está sendo desenvolvido no **Figma**.
 
 ```bash
 # Clone o repositório
-git clone https://github.com/NPCP-C-A-F-E/Website
+git clone -b novo-site https://github.com/NPCP-C-A-F-E/Website
+cd Website
 
+# Instale as dependências (precisa do Node.js 20.9 ou mais novo)
+npm install
+
+# Abra o site em http://localhost:3001 e o painel em http://localhost:3001/admin
+npm run dev
 ```
 
 ---
 
 ## 📁 Estrutura de pastas
 
-```
+O site é um projeto só, em **Next.js**: as telas (front) e o que roda no servidor (back) ficam juntos em `src`.
 
+```
+public/            imagens
+  img/             fotos e logos do layout
+  media/           imagens de artigos, cases, serviços e do painel
+scripts/           ferramentas em Python (importar o site antigo, conferir links)
+src/
+  app/             páginas: cada pasta é um endereço do site
+    admin/         painel e a rota que grava o conteúdo (admin/api)
+  components/
+    layout/        cabeçalho, rodapé e animações, em todas as páginas
+    sections/      blocos do site: banner, catálogo, diretoria, formulário
+    pages/         modelos de página: artigo, case, serviço, área, categoria
+    admin/         telas do painel
+    ui.tsx         peças pequenas: botão, seta, engrenagem
+  content/         conteúdo do site em JSON, editado pelo painel
+  lib/             textos fixos e código usado pelas telas
+    admin/         dados e regras do painel
+  server/          só no servidor: lê e grava o conteúdo
 ```
 
 ---

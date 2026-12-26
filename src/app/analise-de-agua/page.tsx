@@ -2,13 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { QuoteForm } from "@/components/interactive";
+import { QuoteForm } from "@/components/sections/interactive";
 import { Button, Gear } from "@/components/ui";
 import { LIVE, steps, waterFaq } from "@/lib/content";
+import { services } from "@/server/site";
 
+const info = services.find((s) => s.slug === "analise-de-agua")!;
 export const metadata: Metadata = {
-  title: "Análise de Água em Salvador - CIMATEC Jr", // igual ao atual: é a página de serviço com mais cliques
-  description: "Análise de água para consumo, poço, piscina e processo industrial em Salvador. Você recebe relatório e laudo técnico. Solicite um orçamento.",
+  title: info.title, // igual ao atual: é a página de serviço com mais cliques
+  description: info.description,
   alternates: { canonical: "/analise-de-agua" },
 };
 

@@ -1,24 +1,37 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import areasJson from "@/content/areas.json";
+import bannerJson from "@/content/banner.json";
 import casesJson from "@/content/cases.json";
+import quotesJson from "@/content/depoimentos.json";
+import directorsJson from "@/content/diretores.json";
+import partnersJson from "@/content/parceiros.json";
 import postsJson from "@/content/posts.json";
 import servicesJson from "@/content/services.json";
-import { areas as menu } from "./content";
+import { areas as menu } from "@/lib/content";
 
-// Só no servidor. Conteúdo tirado do site atual por scripts/extrair.py; no projeto final, vem do painel (CMS).
-export type Img = { src: string; w: number; h: number };
+// Só no servidor. Conteúdo de src/content, que o painel edita. Rascunhos não passam daqui.
+export type Img = { src: string };
+const live = <T extends object>(list: T[]) => list.filter((x) => (x as { status?: string }).status !== "rascunho");
 export type Post = { slug: string; title: string; category: { slug: string; name: string }; image: Img | null; excerpt: string; minutes: number };
 export type PostBody = { html: string; toc: { id: string; text: string }[]; metaTitle: string; description: string };
-export type Case = (typeof casesJson)[number];
-export type Service = (typeof servicesJson)[number];
+export type Case = { slug: string; title: string; client: string; text: string; image: Img | null; work: string; quote: { text: string; name: string } | null; metaTitle: string; description: string };
+export type Service = { slug: string; name: string; image: Img | null; html: string; title: string; description: string };
+export type Slide = { id: string; titulo: string; frase: string; imagem: string; alt: string };
+export type Quote = { id: string; nome: string; contexto: string; texto: string };
+export type Partner = { id: string; nome: string; logo: string };
+export type Director = { id: string; nome: string; departamento: string; foto: string; bio: string };
 
-export const posts = postsJson as Post[];
-export const cases = casesJson;
-export const services = servicesJson;
+export const posts = live(postsJson as Post[]);
+export const cases = live(casesJson as Case[]);
+export const services = live(servicesJson as Service[]);
+export const banner = live(bannerJson as Slide[]);
+export const quotes = live(quotesJson as Quote[]);
+export const partners = live(partnersJson as Partner[]);
+export const directors = live(directorsJson as Director[]);
 export const areas = menu.map((m) => {
   const old = areasJson.find((a) => a.slug === m.slug)!;
-  return { ...m, title: old.title, description: old.description, services: m.services.map((s) => ({ ...services.find((x) => "/" + x.slug === s.href)!, name: s.name })) };
+  return { ...m, title: old.title, description: old.description, services: m.services.flatMap((s) => { const x = services.find((v) => "/" + v.slug === s.href); return x ? [{ ...x, name: s.name }] : []; }) };
 });
 export type Area = (typeof areas)[number];
 export const categories = [...new Map(posts.map((p) => [p.category.slug, p.category])).values()]

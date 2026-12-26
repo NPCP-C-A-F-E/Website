@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { PostList } from "@/components/blog";
+import { PostList } from "@/components/sections/blog";
 import { CategoryNav } from "@/components/pages/category";
-import { posts } from "@/lib/site";
+import { posts } from "@/server/site";
 
 export const metadata: Metadata = {
   title: "Blog de Engenharia - CIMATEC jr",

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Button } from "./ui";
+import { Button } from "@/components/ui";
 
 const links = [
   ["Início", "/"], ["Sobre nós", "/sobre"], ["Soluções", "/solucoes-de-engenharia-em-salvador"], ["Cases", "/cases"], ["Blog", "/blog"], ["Contato", "/contato"],

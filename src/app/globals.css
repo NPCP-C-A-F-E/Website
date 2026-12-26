@@ -53,7 +53,7 @@
 @utility section { padding-block: clamp(3.5rem, 5.6vw, 5.5rem); }
 
 /* ---------- movimento ----------
-   components/motion.tsx marca [data-reveal] com .in e escreve --p (0 a 1) em [data-progress].
+   components/layout/motion.tsx marca [data-reveal] com .in e escreve --p (0 a 1) em [data-progress].
    Sem JavaScript ou com "reduzir movimento", tudo aparece parado e completo. */
 @keyframes line-up { from { transform: translateY(110%) rotate(3deg); } }
 @keyframes fade-up { from { opacity: 0; transform: translateY(24px); } }

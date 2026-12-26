@@ -1,0 +1,20 @@
+[
+ {
+  "id": "parceiro-3",
+  "status": "publicado",
+  "nome": "Ambev",
+  "logo": "/img/parceiro-3.webp"
+ },
+ {
+  "id": "parceiro-8",
+  "status": "publicado",
+  "nome": "Pilottiz Arquitetura e Design",
+  "logo": "/img/parceiro-8.webp"
+ },
+ {
+  "id": "senai-cimatec",
+  "status": "publicado",
+  "nome": "SENAI CIMATEC",
+  "logo": "/media/212e4e9336.webp"
+ }
+]

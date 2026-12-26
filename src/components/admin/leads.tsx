@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { addLead, changeLead, day, isOpen, lossReasons, money, removeLead, showDay, showTime, stageName, stages, useAdmin, type Lead, type Stage } from "@/lib/admin-store";
+import { addLead, changeLead, day, isOpen, lossReasons, money, removeLead, showDay, showTime, stageName, stages, useAdmin, type Lead, type Stage } from "@/lib/admin/store";
 import { areas } from "@/lib/content";
 import { field, label, PageTitle, primary, quiet } from "./shell";
 

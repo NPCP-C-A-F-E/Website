@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { QuoteForm } from "@/components/interactive";
+import { QuoteForm } from "@/components/sections/interactive";
 import { Arrow } from "@/components/ui";
-import { areaOf, nucleos, type Service } from "@/lib/site";
+import { areaOf, nucleos, type Service } from "@/server/site";
 
 export function ServicePage({ service }: { service: Service }) {
   const area = areaOf(service.slug);

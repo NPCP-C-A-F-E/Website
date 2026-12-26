@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { removeUser, roles, saveUser, uid, useAdmin, type Role } from "@/lib/admin-store";
+import { removeUser, roles, saveUser, uid, useAdmin, type Role } from "@/lib/admin/store";
 import { field, label, PageTitle, primary } from "./shell";
 
 const parts = [["pedidos", "Ver e mover pedidos"], ["conteudo", "Editar o conteúdo do site"], ["equipe", "Gerenciar a equipe"]] as const;

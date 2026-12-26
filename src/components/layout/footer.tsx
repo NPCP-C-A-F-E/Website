@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { areas, INSTAGRAM, LINKEDIN, LIVE, YOUTUBE } from "@/lib/content";
 import { FooterCta } from "./footer-cta";
-import { Gear } from "./ui";
+import { Gear } from "@/components/ui";
 
 const col = "text-base font-black text-white";
 const link = "inline-flex min-h-11 items-center text-[0.9375rem] text-mist underline-offset-4 transition-colors hover:text-white hover:underline lg:min-h-8";

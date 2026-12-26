@@ -2,8 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
-/* Dados do painel de demonstração. Ficam SÓ no navegador (localStorage), sem servidor e sem login de verdade.
-   Na versão final, estas funções passam a falar com o banco e a permissão é conferida no servidor. */
+/* Pedidos, equipe e perfil do painel de demonstração. Ficam SÓ no navegador (localStorage), sem login de verdade: dado de cliente
+   não pode ir para os arquivos do projeto, que são públicos no GitHub. O conteúdo do site é gravado por server/content-files.ts. */
 
 export type Role = "diretoria" | "comercial" | "marketing";
 export const roles: Record<Role, { name: string; text: string; can: ("pedidos" | "conteudo" | "equipe")[] }> = {
@@ -102,7 +102,7 @@ export const useAdmin = () => useSyncExternalStore<State | null>(subscribe, read
 const who = (s: State) => (s.perfil ? roles[s.perfil].name : "Site");
 
 export const enter = (perfil: Role | null) => write({ ...read(), perfil });
-export const reset = () => write({ ...fresh(), perfil: read().perfil });
+export const reset = () => write({ ...fresh(), perfil: read().perfil, conteudo: read().conteudo });
 export const dropSamples = () => { const s = read(); return write({ ...s, leads: s.leads.filter((l) => !l.exemplo) }); };
 
 export function addLead(data: Pick<Lead, "nome" | "fone" | "email" | "area" | "servico" | "msg" | "origem">, manual = false) {
@@ -138,21 +138,12 @@ export const removeLead = (id: string) => { const s = read(); return write({ ...
 export const saveUser = (u: User) => { const s = read(); return write({ ...s, equipe: s.equipe.some((x) => x.id === u.id) ? s.equipe.map((x) => (x.id === u.id ? u : x)) : [...s.equipe, u] }); };
 export const removeUser = (id: string) => { const s = read(); return write({ ...s, equipe: s.equipe.filter((x) => x.id !== id) }); };
 
-function changeKind(kind: string, f: (k: Kind) => Kind) {
+/** Edições feitas quando o painel ainda guardava o conteúdo no navegador: ficam até serem publicadas ou descartadas. */
+export const oldEdits = (s: State) => Object.entries(s.conteudo).filter(([, k]) => Object.keys(k.itens).length || k.ordem);
+export function dropOld(kind: string, ids?: string[]) {
   const s = read();
-  return write({ ...s, conteudo: { ...s.conteudo, [kind]: f(s.conteudo[kind] ?? { itens: {} }) } });
-}
-export const saveItem = (kind: string, item: Item) => changeKind(kind, (k) => ({ ...k, itens: { ...k.itens, [item.id]: item } }));
-export const removeItem = (kind: string, id: string) => changeKind(kind, (k) => ({ ...k, itens: { ...k.itens, [id]: null } }));
-export const sortItems = (kind: string, ordem: string[]) => changeKind(kind, (k) => ({ ...k, ordem }));
-
-/** Conteúdo do site com as edições deste navegador por cima. */
-export function merge(seed: Item[], kind?: Kind): Item[] {
-  if (!kind) return seed;
-  const known = new Set(seed.map((i) => i.id));
-  const added = Object.values(kind.itens).filter((i): i is Item => !!i && !known.has(i.id)).reverse();
-  const list = [...added, ...seed.flatMap((i) => (kind.itens[i.id] === null ? [] : [kind.itens[i.id] ?? i]))];
-  if (!kind.ordem) return list;
-  const at = (i: Item) => { const n = kind.ordem!.indexOf(i.id); return n < 0 ? 1e6 : n; };
-  return list.sort((a, b) => at(a) - at(b));
+  const { [kind]: k, ...rest } = s.conteudo;
+  if (!k) return true;
+  const left = ids ? Object.fromEntries(Object.entries(k.itens).filter(([id]) => !ids.includes(id))) : {};
+  return write({ ...s, conteudo: Object.keys(left).length ? { ...rest, [kind]: { itens: left } } : rest });
 }

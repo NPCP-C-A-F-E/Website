@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Arrow } from "@/components/ui";
-import { cases, type Case } from "@/lib/site";
+import { cases, type Case } from "@/server/site";
 
 export function CasePage({ item }: { item: Case }) {
   const next = cases[(cases.findIndex((c) => c.slug === item.slug) + 1) % cases.length];

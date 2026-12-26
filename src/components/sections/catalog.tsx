@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { areas } from "@/lib/content";
-import { Arrow, Gear } from "./ui";
+import { Arrow, Gear } from "@/components/ui";
 
 const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 

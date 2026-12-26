@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Arrow } from "@/components/ui";
-import { cases } from "@/lib/site";
+import { cases } from "@/server/site";
 
 export const metadata: Metadata = {
   title: "Cases de Sucesso - CIMATEC jr",

@@ -1,4 +1,8 @@
 import { Overview } from "@/components/admin/overview";
-import { seeds } from "@/lib/admin-seed";
+import { kinds } from "@/lib/admin/kinds";
+import { readKind } from "@/server/content-files";
 
-export default function Page() { return <Overview seeds={Object.fromEntries(Object.entries(seeds).map(([k, l]) => [k, l.map(({ id, status }) => ({ id, status }))]))} />; }
+export default async function Page() {
+  const lists = await Promise.all(Object.keys(kinds).map(async (k) => [k, (await readKind(k)).map(({ id, status }) => ({ id, status }))] as const));
+  return <Overview seeds={Object.fromEntries(lists)} />;
+}

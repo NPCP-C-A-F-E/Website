@@ -5,7 +5,7 @@ import { CasePage } from "@/components/pages/case";
 import { CategoryPage } from "@/components/pages/category";
 import { PostPage } from "@/components/pages/post";
 import { ServicePage } from "@/components/pages/service";
-import { areas, cases, categories, postBody, posts, services } from "@/lib/site";
+import { areas, cases, categories, postBody, posts, services } from "@/server/site";
 
 // Os endereços do site atual ficam todos na raiz (/nome-da-pagina). Aqui cada um recebe o desenho do seu tipo.
 export const dynamicParams = false;

@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
-import { areas, partners, quotes } from "@/lib/content";
-import { Arrow, buttonClass } from "./ui";
+import { areas } from "@/lib/content";
+import type { Partner, Quote } from "@/server/site";
+import { Arrow, buttonClass } from "@/components/ui";
 
 /** Seis faixas de foto; a escolhida abre. Mouse, toque e teclado. */
 export function Areas() {
@@ -40,37 +41,37 @@ export function Areas() {
   );
 }
 
-export function Quotes() {
+export function Quotes({ quotes }: { quotes: Quote[] }) {
   const [i, setI] = useState(0);
   return (
     <div className="grid gap-10 lg:grid-cols-[15rem_1fr] lg:gap-16">
       <div role="group" aria-label="Escolher depoimento" className="flex flex-col lg:pt-2">
         {quotes.map((q, k) => (
-          <button key={q.name} type="button" aria-pressed={k === i} onClick={() => setI(k)}
+          <button key={q.id} type="button" aria-pressed={k === i} onClick={() => setI(k)}
             className={`relative border-t-2 py-3 text-left transition-colors duration-300 last:border-b-2 ${k === i ? "text-navy" : "text-body hover:text-navy"} border-navy/12`}>
             <span className={`absolute -top-0.5 left-0 h-0.5 bg-red transition-[width] duration-700 ease-out-soft ${k === i ? "w-full" : "w-0"}`} />
-            <span className="block font-extrabold">{q.name}</span><span className="block text-[0.9375rem]">{q.role}</span>
+            <span className="block font-extrabold">{q.nome}</span><span className="block text-[0.9375rem]">{q.contexto}</span>
           </button>
         ))}
       </div>
       {/* todos ocupam a mesma célula, então a altura não pula ao trocar */}
       <div className="grid" aria-live="polite">
         {quotes.map((q, k) => (
-          <blockquote key={q.name} aria-hidden={k !== i}
-            className={`col-start-1 row-start-1 text-[clamp(1.125rem,1.9vw,1.625rem)] font-bold leading-[1.35] tracking-tight text-navy text-pretty transition-[opacity,translate,filter] duration-500 ease-out-soft ${k === i ? "opacity-100 delay-150" : "pointer-events-none translate-y-8 opacity-0 blur-sm"}`}>“{q.text}”</blockquote>
+          <blockquote key={q.id} aria-hidden={k !== i}
+            className={`col-start-1 row-start-1 text-[clamp(1.125rem,1.9vw,1.625rem)] font-bold leading-[1.35] tracking-tight text-navy text-pretty transition-[opacity,translate,filter] duration-500 ease-out-soft ${k === i ? "opacity-100 delay-150" : "pointer-events-none translate-y-8 opacity-0 blur-sm"}`}>“{q.texto}”</blockquote>
         ))}
       </div>
     </div>
   );
 }
 
-export function Partners() {
+export function Partners({ partners }: { partners: Partner[] }) {
   const [paused, setPaused] = useState(false);
   const row = (copy: boolean) => (
     <ul aria-hidden={copy || undefined} className="flex shrink-0 items-center gap-3 pr-3">
-      {partners.map((p, k) => (
-        <li key={p} className="grid h-18 w-30 shrink-0 place-items-center rounded-xl bg-white p-1.5">
-          <Image src={`/img/parceiro-${k + 1}.webp`} alt={copy ? "" : p} width={300} height={200} className="h-full w-full object-contain" />
+      {partners.map((p) => (
+        <li key={p.id} className="grid h-18 w-30 shrink-0 place-items-center rounded-xl bg-white p-1.5">
+          <Image src={p.logo} alt={copy ? "" : p.nome} width={300} height={200} className="h-full w-full object-contain" />
         </li>
       ))}
     </ul>
@@ -91,7 +92,7 @@ export function Partners() {
 
 type Errors = Partial<Record<"nome" | "fone" | "email" | "area" | "msg" | "aceite", string>>;
 
-/** Valida os campos. No protótipo, o pedido vai só para o painel deste navegador (lib/admin-store); nada é enviado. */
+/** Valida os campos. No protótipo, o pedido vai só para o painel deste navegador (lib/admin/store); nada é enviado. */
 export function QuoteForm({ service, narrow }: { service?: { name: string; nucleo: string; question?: string }; narrow?: boolean }) {
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState("");
@@ -113,7 +114,7 @@ export function QuoteForm({ service, narrow }: { service?: { name: string; nucle
     setStatus("");
     if (first) return (form.elements.namedItem(first) as HTMLElement).focus();
     if (process.env.NODE_ENV === "production") return setStatus("Protótipo: nada foi enviado."); // publicado, não guarda dados de ninguém
-    void import("@/lib/admin-store").then(({ addLead }) => {
+    void import("@/lib/admin/store").then(({ addLead }) => {
       const area = areas.find((a) => (service ? a.services.some((x) => x.name === service.name || x.href === location.pathname) : a.name === v("area")));
       const id = addLead({ nome: v("nome"), fone: v("fone"), email: v("email"), area: area?.slug ?? "", servico: service?.name ?? "", msg: v("msg"), origem: location.pathname });
       if (id) form.reset();

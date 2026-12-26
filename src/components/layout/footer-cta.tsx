@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { CONTACT_WHATSAPP } from "@/lib/content";
-import { Button } from "./ui";
+import { Button } from "@/components/ui";
 
 /** Chamada do rodapé. Some no Contato e na home, que já têm o formulário. */
 export function FooterCta() {

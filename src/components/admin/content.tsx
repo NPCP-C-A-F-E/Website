@@ -3,8 +3,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { kinds, type Field } from "@/lib/admin-kinds";
-import { merge, removeItem, saveItem, sortItems, useAdmin, type Item } from "@/lib/admin-store";
+import { frameLogo, send, shrink } from "@/lib/admin/api";
+import { kinds, type Field } from "@/lib/admin/kinds";
+import type { Item } from "@/lib/admin/store";
 import { btn, field, label, PageTitle, primary, quiet } from "./shell";
 
 const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -14,20 +15,23 @@ const slugify = (s: string) => plain(s).replace(/[^a-z0-9]+/g, "-").replace(/^-|
 const Pic = ({ src, className }: { src?: string; className: string }) => (src ? <img src={src} alt="" loading="lazy" className={`${className} bg-paper object-cover`} /> : <span className={`${className} block bg-paper`} />);
 
 export function ContentList({ kind, seed }: { kind: string; seed: Item[] }) {
-  const s = useAdmin();
+  const router = useRouter();
+  const [order, setOrder] = useState<string[] | null>(null); // a nova ordem aparece antes de o servidor responder
+  const [error, setError] = useState("");
   const [q, setQ] = useState("");
   const [n, setN] = useState(20);
   const info = kinds[kind];
-  if (!s) return null;
-  const all = merge(seed, s.conteudo[kind]);
+  const at = (i: Item) => { const n = order!.indexOf(i.id); return n < 0 ? 1e6 : n; };
+  const all = order ? [...seed].sort((a, b) => at(a) - at(b)) : seed;
   const words = plain(q).split(/\s+/).filter(Boolean);
   const list = all.filter((i) => { const t = plain(`${i[info.title]} ${i[info.sub] ?? ""}`); return words.every((w) => t.includes(w)); });
-  const move = (id: string, by: number) => { const ids = all.map((i) => i.id); const a = ids.indexOf(id); ids.splice(a, 1); ids.splice(a + by, 0, id); sortItems(kind, ids); };
+  const move = (id: string, by: number) => { const ids = all.map((i) => i.id); const a = ids.indexOf(id); ids.splice(a, 1); ids.splice(a + by, 0, id); setOrder(ids); setError(""); void send({ acao: "ordenar", tipo: kind, ids }).then((r) => { if (r.erro) { setError(r.erro); setOrder(null); } router.refresh(); }); };
   const sortable = info.sortable && !words.length;
   return (
     <>
       <PageTitle title={info.name}><Link href={`/admin/conteudo/${kind}/novo`} className={primary}>{info.novo}</Link></PageTitle>
       {all.length > 8 && <label className="mb-4 block sm:w-80"><span className="sr-only">Buscar em {info.name}</span><input type="search" value={q} onChange={(e) => { setQ(e.target.value); setN(20); }} placeholder={`Buscar em ${info.name.toLowerCase()}`} className={`${field} h-10`} /></label>}
+      <p role="alert" className="mb-4 font-bold text-red empty:hidden">{error}</p>
       {list.length === 0 ? <p className="rounded-2xl bg-white p-6">{all.length ? "Nada encontrado." : info.empty}</p> : (
         <ul className="rounded-2xl bg-white">
           {list.slice(0, n).map((i, k) => (
@@ -44,16 +48,6 @@ export function ContentList({ kind, seed }: { kind: string; seed: Item[] }) {
       {list.length > n && <button type="button" onClick={() => setN(n + 20)} className={`${quiet} mt-4`}>Mostrar mais ({list.length - n})</button>}
     </>
   );
-}
-
-/** Reduz a foto antes de guardar, para caber no navegador. */
-async function shrink(file: File): Promise<string> {
-  const bmp = await createImageBitmap(file);
-  const k = Math.min(1, 1200 / Math.max(bmp.width, bmp.height));
-  const c = document.createElement("canvas");
-  c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
-  c.getContext("2d")!.drawImage(bmp, 0, 0, c.width, c.height);
-  return c.toDataURL("image/webp", 0.78);
 }
 
 function RichText({ id, value, onChange }: { id: string; value: string; onChange: (v: string) => void }) {
@@ -74,7 +68,7 @@ function RichText({ id, value, onChange }: { id: string; value: string; onChange
   );
 }
 
-function Input({ f, value, bad, set }: { f: Field; value: string; bad: boolean; set: (v: string) => void }) {
+function Input({ kind, f, value, bad, set }: { kind: string; f: Field; value: string; bad: boolean; set: (v: string) => void }) {
   const [busy, setBusy] = useState("");
   const id = `campo-${f.key}`;
   const common = { id, "aria-invalid": bad || undefined, "aria-describedby": f.hint ? `${id}-dica` : undefined };
@@ -86,7 +80,7 @@ function Input({ f, value, bad, set }: { f: Field; value: string; bad: boolean; 
         : f.type === "html" ? <RichText id={id} value={value} onChange={set} />
         : f.type === "image" ? (
           <div className="flex flex-wrap items-center gap-4"><Pic src={value} className="h-24 w-36 rounded-lg" />
-            <div className="min-w-0 max-w-full"><input {...common} type="file" accept="image/png,image/jpeg,image/webp" onChange={async (e) => { const file = e.target.files?.[0]; if (!file) return; setBusy("Preparando a imagem…"); try { set(await shrink(file)); setBusy(""); } catch { setBusy("Não consegui abrir essa imagem."); } }} className="w-full max-w-full text-[0.9375rem] file:mr-3 file:h-10 file:cursor-pointer file:rounded-full file:border-0 file:bg-navy file:px-4 file:font-bold file:text-white" />
+            <div className="min-w-0 max-w-full"><input {...common} type="file" accept="image/png,image/jpeg,image/webp" onChange={async (e) => { const file = e.target.files?.[0]; if (!file) return; setBusy("Preparando a imagem…"); try { set(await (kind === "parceiros" ? frameLogo(file) : shrink(file, kind === "banner" ? 2000 : 1400))); setBusy(""); } catch { setBusy(kind === "parceiros" ? "Não consegui usar esse logo. Se ele for branco, envie a versão colorida." : "Não consegui abrir essa imagem."); } }} className="w-full max-w-full text-[0.9375rem] file:mr-3 file:h-10 file:cursor-pointer file:rounded-full file:border-0 file:bg-navy file:px-4 file:font-bold file:text-white" />
               {value && <button type="button" onClick={() => set("")} className="block min-h-10 font-bold text-navy underline underline-offset-4">Tirar imagem</button>}<p role="status" className="text-[0.875rem] font-bold text-red">{busy}</p></div></div>
         ) : <input {...common} value={value} onChange={(e) => set(e.target.value)} className={`${field} h-10`} />}
       <div className="flex justify-between gap-4 text-[0.875rem]">
@@ -97,19 +91,23 @@ function Input({ f, value, bad, set }: { f: Field; value: string; bad: boolean; 
   );
 }
 
-export function ContentEditor({ kind, id, seed, html }: { kind: string; id: string; seed: Item[]; html?: string }) {
-  const s = useAdmin();
-  if (!s) return null;
-  const item = id === "novo" ? null : merge(seed, s.conteudo[kind]).find((i) => i.id === id);
-  if (item === undefined) return <><PageTitle title="Não encontrado" /><Link href={`/admin/conteudo/${kind}`} className={quiet}>Voltar à lista</Link></>;
-  return <Editor key={id} kind={kind} item={item && { ...item, corpo: item.corpo ?? html ?? "" }} isPage={seed.some((i) => i.id === id)} taken={[...seed.map((i) => i.id), ...Object.keys(s.conteudo[kind]?.itens ?? {})]} />;
-}
+/** Onde cada conteúdo sem página própria aparece no site. */
+const shown: Record<string, string> = { banner: "/", parceiros: "/", depoimentos: "/#depoimentos", diretores: "/sobre#diretoria-t" };
+const done = (i: Item) => (i.status === "rascunho" ? "Salvo como rascunho. Ainda não aparece no site." : "Salvo. Já está no site deste computador.");
 
-function Editor({ kind, item, isPage, taken }: { kind: string; item: Item | null; isPage: boolean; taken: string[] }) {
+/** item: null cria um novo. */
+export function ContentEditor({ kind, item }: { kind: string; item: Item | null }) {
   const info = kinds[kind];
   const router = useRouter();
-  const [data, setData] = useState<Item>(item ?? { id: "", status: "rascunho" });
+  const fixedPage = kind === "servicos" && item?.id === "analise-de-agua"; // tem página própria, com o texto no código
+  const fields = info.fields.filter((f) => !(fixedPage && f.key === "corpo"));
+  const [data, setData] = useState<Item>(item ?? { id: "", status: kind === "artigos" ? "rascunho" : "publicado" });
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
   const [saved, setSaved] = useState("");
+  useEffect(() => { // chegou aqui logo depois de criar
+    if (item && location.search === "?salvo") { setSaved(done(item)); history.replaceState(null, "", location.pathname); }
+  }, [item]);
   const [bad, setBad] = useState<string[]>([]);
   const [dirty, setDirty] = useState(false);
   useEffect(() => {
@@ -121,32 +119,46 @@ function Editor({ kind, item, isPage, taken }: { kind: string; item: Item | null
   const back = `/admin/conteudo/${kind}`;
   const set = (k: string, v: string) => { setData((d) => ({ ...d, [k]: v })); setDirty(true); setSaved(""); };
 
-  function submit(e: FormEvent<HTMLFormElement>) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const missing = info.fields.filter((f) => f.required && !data[f.key]?.trim()).map((f) => f.key);
-    setBad(missing);
+    const missing = fields.filter((f) => f.required && !data[f.key]?.trim()).map((f) => f.key);
+    setBad(missing); setError("");
     if (missing.length) { document.getElementById(`campo-${missing[0]}`)?.focus(); return; }
-    let id = data.id;
-    if (!id) { const base = slugify(data[info.title]) || "item"; id = base; for (let n = 2; taken.includes(id) || id === "novo"; n++) id = `${base}-${n}`; }
-    if (!saveItem(kind, { ...data, id })) { setSaved("Sem espaço neste navegador. Use uma imagem menor."); return; }
+    setBusy(true);
+    const r = await send({ acao: "salvar", tipo: kind, item: data });
+    setBusy(false);
+    if (!r.item) { setError(r.erro ?? "Não consegui salvar."); return; }
     setDirty(false);
-    if (!item) router.replace(`${back}/${id}`);
-    else setSaved("Salvo neste navegador.");
+    if (!item) { router.replace(`${back}/${r.item.id}?salvo`); return; }
+    setData({ ...r.item, corpo: data.corpo ?? r.item.corpo ?? "" });
+    setSaved(done(r.item));
+    router.refresh();
+  }
+  async function erase() {
+    if (!item || !confirm(`Apagar "${data[info.title]}" do site?${info.page && item.status === "publicado" ? ` O endereço /${item.id} deixa de existir.` : ""}`)) return;
+    setBusy(true);
+    const r = await send({ acao: "apagar", tipo: kind, id: item.id });
+    setBusy(false);
+    if (r.erro) { setError(r.erro); return; }
+    setDirty(false);
+    router.push(back); router.refresh();
   }
   return (
-    <form noValidate onSubmit={submit} className="max-w-[60rem]">
+    <form noValidate onSubmit={submit} className="max-w-[60rem]" aria-busy={busy}>
       <Link href={back} onClick={(e) => { if (dirty && !confirm("Sair sem salvar?")) e.preventDefault(); }} className="mb-1 inline-flex min-h-10 items-center font-bold text-navy underline underline-offset-4 hover:text-red">{info.name}</Link>
       <PageTitle title={item ? data[info.title] || `Editar ${info.one}` : info.novo}>
-        {isPage && info.page && <Link href={`/${data.id}`} target="_blank" className={quiet}>Ver a página no site</Link>}
+        {item && item.status === "publicado" && <Link href={info.page ? `/${item.id}` : shown[kind]} target="_blank" className={quiet}>Ver no site</Link>}
       </PageTitle>
       <div className="grid grid-cols-[minmax(0,1fr)] items-start gap-5 lg:grid-cols-[minmax(0,1fr)_15rem]">
-        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 rounded-2xl bg-white p-5 lg:p-6">{info.fields.map((f) => <Input key={f.key} f={f} value={data[f.key] ?? ""} bad={bad.includes(f.key)} set={(v) => set(f.key, v)} />)}</div>
+        <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-5 rounded-2xl bg-white p-5 lg:p-6">{fixedPage && <p className="rounded-lg bg-paper p-4 leading-snug">O texto da página de Análise de Água é fixo e não muda por aqui. O nome, a foto e os textos do Google mudam.</p>}
+          {fields.map((f) => <Input key={f.key} kind={kind} f={f} value={data[f.key] ?? ""} bad={bad.includes(f.key)} set={(v) => set(f.key, v)} />)}</div>
         <aside className="grid gap-4 rounded-2xl bg-white p-5 lg:sticky lg:top-6">
           <label><span className={label}>Situação</span><select value={data.status} onChange={(e) => set("status", e.target.value)} className={`${field} h-10`}><option value="publicado">Publicado</option><option value="rascunho">Rascunho</option></select></label>
-          <button className={primary}>Salvar</button>
+          <button disabled={busy} className={primary}>{busy ? "Salvando…" : "Salvar"}</button>
+          <p role="alert" className="text-[0.9375rem] font-bold text-red empty:hidden">{error}</p>
           <p role="status" className="text-[0.9375rem] font-bold text-navy empty:hidden">{saved}</p>
           {info.page && <p className="text-[0.875rem] leading-snug">Endereço: <span className="break-all font-bold text-navy">/{data.id || slugify(data[info.title] ?? "") || "…"}</span>{item && ". Não muda ao editar o título, para não perder posição no Google."}</p>}
-          {item && <button type="button" onClick={() => { if (confirm(`Apagar "${data[info.title]}"?`)) { setDirty(false); router.push(back); removeItem(kind, item.id); } }} className="min-h-10 justify-self-start font-bold text-red underline underline-offset-4">Apagar</button>}
+          {item && !fixedPage && <button type="button" disabled={busy} onClick={erase} className="min-h-10 justify-self-start font-bold text-red underline underline-offset-4">Apagar</button>}
         </aside>
       </div>
     </form>

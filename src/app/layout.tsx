@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Red_Hat_Display } from "next/font/google";
-import { Footer } from "@/components/footer";
-import { WhatsAppFloat } from "@/components/footer-cta";
-import { Header } from "@/components/header";
-import { Motion } from "@/components/motion";
-import { SiteOnly } from "@/components/site-only";
-import { navSections } from "@/lib/site";
+import { Footer } from "@/components/layout/footer";
+import { WhatsAppFloat } from "@/components/layout/footer-cta";
+import { Header } from "@/components/layout/header";
+import { Motion } from "@/components/layout/motion";
+import { SiteOnly } from "@/components/layout/site-only";
+import { navSections } from "@/server/site";
 import "./globals.css";
 
 const redHat = Red_Hat_Display({ subsets: ["latin"], variable: "--font-red-hat", display: "swap" });
