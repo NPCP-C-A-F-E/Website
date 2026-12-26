@@ -1,0 +1,134 @@
+[
+ {
+  "slug": "gestao-a-vista-na-industria",
+  "title": "Gestão à vista na indústria",
+  "client": "Avon",
+  "text": "O projeto de gestão à vista para a Avon teve como objetivo facilitar a visualização de resultados da corporação. O mesmo contou com análise de indicadores que foram disponibilizados pelo cliente, estes indicadores são utilizados cotidianamente pelos funcionários da empresa. A primeira etapa consistiu montar um dashboard de resultados de cada indicador para assim sabermos quais dados precisaríamos coletar – segunda etapa – para chegar no resultado esperado. Por fim, o cliente obteve uma interface com todos os indicadores coletados sendo feita a análise individual de cada um com filtros períodos internos e anuais.",
+  "image": {
+   "src": "/media/76829e9b84.webp",
+   "w": 800,
+   "h": 600
+  },
+  "work": "Gestão a vista e aplicação do Power BI",
+  "quote": null,
+  "metaTitle": "Gestão à vista na indústria!",
+  "description": "O projeto de gestão à vista para a Avon teve como objetivo facilitar a visualização de resultados da corporação. O mesmo contou com análise de indicadores que foram disponibilizados pelo cliente, estes indicadores são utilizados cotidianamente pelos..."
+ },
+ {
+  "slug": "mais-produtividade-em-menos-tempo-7",
+  "title": "Mais produtividade em menos tempo",
+  "client": "Ello Atacadão",
+  "text": "O projeto realizado no Ello Atacadão teve como objetivo criar uma cultura de saúde, organização e bem-estar no ambiente de trabalho, além de analisar o tempo de produção verificando pontos de melhoria. Foi realizado uma cronoanálise que é a identificação de gargalos e análise dos tempos na produção para aplicação de melhorias e identificação de desperdícios. Além disso, foi utilizada a metodologia 5’S que consiste na sensibilização dos sensos de utilização, ordenação, saúde, limpeza e autodisciplina.",
+  "image": {
+   "src": "/media/4e536f5f7f.webp",
+   "w": 800,
+   "h": 600
+  },
+  "work": "Mapeamento de processos e aplicação do 5’s",
+  "quote": {
+   "text": "Tivemos resultados positivos sim, ajudou muito a nos comunicar na empresa de forma que todo o grupo tenha a mesma visão, estamos aos poucos implementando as ideias geradas em nossos encontros. Agradecemos muito!",
+   "name": "Wanusa Santos"
+  },
+  "metaTitle": "Mais produtividade em menos tempo!",
+  "description": "O projeto realizado no Ello Atacadão teve como objetivo criar uma cultura de saúde, organização e bem-estar no ambiente de trabalho, além de analisar o tempo de produção verificando pontos de melhoria. Foi realizado uma cronoanálise que é a identific..."
+ },
+ {
+  "slug": "economia-na-conta-de-energia",
+  "title": "Economia na conta de energia",
+  "client": "Cantina Cheiro de Pizza",
+  "text": "Para a Cantina Cheiro de Pizza foi realizado um projeto de Eficiência Energética, com a finalidade de reduzir a conta de energia do estabelecimento. Os benefícios desse projeto vão desde a redução dos custos financeiros até a redução do impacto ambiental. Nesse projeto, foi analisado todos os equipamentos do local para determinar a melhor forma de utilização e a necessidade de todos eles, assim foi possível racionalizar o uso, identificar fugas elétricas, diminuir os gastos do cliente e promover positivo impacto ambiental.",
+  "image": {
+   "src": "/media/e7e76dcbb4.webp",
+   "w": 800,
+   "h": 600
+  },
+  "work": "Eficiência energética",
+  "quote": null,
+  "metaTitle": "Economia na conta de energia!",
+  "description": "Para a Cantina Cheiro de Pizza foi realizado um projeto de Eficiência Energética, com a finalidade de reduzir a conta de energia do estabelecimento. Os benefícios desse projeto vão desde a redução dos custos financeiros até a redução do impacto ambie..."
+ },
+ {
+  "slug": "layout-3d-na-construcao-civil",
+  "title": "Layout 3D na construção civil",
+  "client": "MRV",
+  "text": "O projeto realizado para a construtora MRV tratou-se da realização de um layout 3D de uma Estação de Tratamento de Esgoto (ETE) localizada em condomínio de prédios. Este projeto teve bastante impacto na vizinhança ao entorno da ETE, já que possibilitou a visualização completa dos condôminos frente a nova reforma que seria feita na estação, visando a redução do mal cheiro e dos impactos negativos que a presença da ETE trazia para o local.",
+  "image": {
+   "src": "/media/68c1570e33.webp",
+   "w": 800,
+   "h": 600
+  },
+  "work": "Layout 3D e Renderização",
+  "quote": null,
+  "metaTitle": "Layout 3D na construção civil",
+  "description": "O projeto realizado para a construtora MRV tratou-se da realização de um layout 3D de uma Estação de Tratamento de Esgoto (ETE) localizada em condomínio de prédios. Este projeto teve bastante impacto na vizinhança ao entorno da ETE, já que possibilit..."
+ },
+ {
+  "slug": "maior-protecao-contra-o-covid-19",
+  "title": "Maior proteção contra o COVID-19",
+  "client": "Face Shield",
+  "text": "O projeto Face Shield foi realizado com o intuito de promover maior prevenção contra COVID-19 para profissionais da saúde. A equipe da CIMATEC jr realizou um estudo de viabilidade acompanhado de análises para possível desenvolvimento de produtos para modificação de Face Shields já existentes, adaptando-as para serem usadas por um ramo de profissionais da saúde que devido a outros equipamentos de trabalham não conseguiam às utilizar corretamente. O produto proposto conseguiria garantir maior proteção a esses profissionais e seus pacientes, além ter sido atestado sua viabilidade mercadológica.",
+  "image": {
+   "src": "/media/30f777fefe.webp",
+   "w": 800,
+   "h": 600
+  },
+  "work": "Estudo de viabilidade e análise de mercado",
+  "quote": {
+   "text": "Experiência ótima com o projeto, trabalho excepcional realizado pelas coordenadoras, contemplando as questões que eu solicitava do dia pra noite. Sem contar na qualidade dos entregáveis realizado pela equipe de projetistas que estavam sempre disponíveis a atender as demandas que apareciam.",
+   "name": "Ana Verena"
+  },
+  "metaTitle": "Maior proteção contra o COVID-19",
+  "description": "O projeto Face Shield foi realizado com o intuito de promover maior prevenção contra COVID-19 para profissionais da saúde. A equipe da CIMATEC jr realizou um estudo de viabilidade acompanhado de análises para possível desenvolvimento de produtos para..."
+ },
+ {
+  "slug": "patente-automobilistica",
+  "title": "Patente automobilística",
+  "client": "Freio",
+  "text": "Com o intuito de patente, o projeto Freios foi um conjunto de modelagem 3D e simulação o qual trazia corpo e análises à uma solução de sanar aquecimento de freios de caminhão. Desse modo, os acidentes por conta do pouco atrito entre o tambor e o freio, quando superaquecidos, seriam evitados. Dessa forma, utilizando o SolidWorks 2017 e o ANSYS 2018, a CIMATEC jr realizou a modelagem 3D de cada componente e simulação fluido e termodinâmica do sistema empregado. Para a patente, finalizou o projeto com uma apresentação contendo desde a teoria até os resultados obtidos.",
+  "image": {
+   "src": "/media/d76a912173.webp",
+   "w": 800,
+   "h": 600
+  },
+  "work": "Modelagem 2D e 3D, simulação fluido e termodinâmica",
+  "quote": null,
+  "metaTitle": "Patente automobilística",
+  "description": "Com o intuito de patente, o projeto Freios foi um conjunto de modelagem 3D e simulação o qual trazia corpo e análises à uma solução de sanar aquecimento de freios de caminhão. Desse modo, os acidentes por conta do pouco atrito entre o tambor e o frei..."
+ },
+ {
+  "slug": "estabelecendo-a-presenca-digital-e-alcancando-maiores-resultados-28",
+  "title": "Estabelecendo a presença digital e alcançando maiores resultados",
+  "client": "Saravá Sustentável",
+  "text": "Saravá Sustentável é uma loja virtual de produtos ecológicos que desejava um expandir a marca de maneira assertiva. Com isso, a CIMATEC jr realizou um serviço de Planejamento de Marketing proporcionando um melhor posicionamento de mercado e clareza no público-alvo, além de, durante o projeto, estabelecer ações para que a empresa pode executar no dia a dia para aumentar engajamento e atingir metas voltadas ao marketing.",
+  "image": {
+   "src": "/media/2e170f3fa6.webp",
+   "w": 800,
+   "h": 600
+  },
+  "work": "Planejamento de marketing",
+  "quote": {
+   "text": "Quando os alunos gostam do curso que fazem eles podem ir muito além do cronograma acadêmico convencional, é isso que vejo na equipe da Empresa Júnior do CIMATEC. São alunas e alunos diferenciados que aplicam na prática os aprendizados do curso e de suas experiências pessoais, estão sempre atualizados das novidades nas redes sociais e contribuem com muitas ideias criativas para fornecer o melhor rendimento para a empresa, nesse meio virtual. Realizam pesquisas de acordo com o interesse do cliente e trazem soluções satisfatórias que se tornam resultados positivos. Estou muito satisfeita com o trabalho que realizei junto a Empresa Júnior, foi um período de mudanças e adaptações na páginas que me trouxe mais seguidores e engajamento com o público a partir das ideias sugeridas pela equipe e postas em prática. Só agradeço aos estudantes e professores por todo empenho e pelo ótimo trabalho realizado em equipe junto à minha empresa.",
+   "name": "Laís Lage"
+  },
+  "metaTitle": "Estabelecendo a presença digital e alcançando maiores resultados!",
+  "description": "Saravá Sustentável é uma loja virtual de produtos ecológicos que desejava um expandir a marca de maneira assertiva. Com isso, a CIMATEC jr realizou um serviço de Planejamento de Marketing proporcionando um melhor posicionamento de mercado e clareza n..."
+ },
+ {
+  "slug": "expandindo-as-vendas-a-partir-da-rotulagem-dos-produtos",
+  "title": "Expandindo as vendas a partir da rotulagem dos produtos",
+  "client": "Licores GulliGutti",
+  "text": "O projeto para marca de Licores GulliGutti teve como objetivo a criação de seu rótulo, onde o mesmo seguiu todos os padrões legislativos solicitados pelo MAPA e pela ANVISA. Com o intuito de expandir sua marca, a falta de um rótulo adequado impedia o empreendimento de crescer e de colocar seu produto nas prateleiras de mercados. Sendo assim, a equipe da CIMATEC jr fez todo o estudo necessário acerca da legislação envolvida e produziu um layout/rótulo que agradou o cliente e estava conforme as normas, além de proporcionar um estudo acerca da validade do produto e de como era possível aumentá-la. Logo após o projeto, o cliente conseguiu parceria com mercados para a venda de seus licores!",
+  "image": {
+   "src": "/media/d892dff2aa.webp",
+   "w": 800,
+   "h": 600
+  },
+  "work": "Rotulagem nutricional, layout e estudo de vida útil",
+  "quote": {
+   "text": "O projeto de rotulagem foi FUNDAMENTAL para o crescimento da nossa marca. A reforma (na marca) possibilitou um aumento das nossas vendas e até parcerias com vitrines de maior porte",
+   "name": "Gustavo Costa"
+  },
+  "metaTitle": "Expandindo as vendas a partir da rotulagem dos produtos!",
+  "description": "O projeto para marca de Licores GulliGutti teve como objetivo a criação de seu rótulo, onde o mesmo seguiu todos os padrões legislativos solicitados pelo MAPA e pela ANVISA. Com o intuito de expandir sua marca, a falta de um rótulo adequado impedia o..."
+ }
+]

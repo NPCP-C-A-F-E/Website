@@ -1,0 +1,79 @@
+[
+ {
+  "slug": "construcao-civil-e-arquitetura",
+  "name": "Construção Civil e Arquitetura",
+  "intro": "Precisa construir, reformar, adequar, regulamentar e vistoriar seu imóvel? A CIMATEC jr realiza essas soluções para você!",
+  "title": "Soluções de Engenharia para a Construção Civil em Salvador - CIMATEC Jr",
+  "description": "Soluções de Engenharia para a Construção Civil em Salvador da CIMATEC Jr. Obras e Reformas da Construção Civil em Salvador.",
+  "services": [
+   "levantamento-cadastral",
+   "design-de-interiores",
+   "layout-3d-e-renderizacao"
+  ]
+ },
+ {
+  "slug": "eletrica-e-energia-solar",
+  "name": "Elétrica e Energia Solar",
+  "intro": "Quer reduzir seus custos e ainda tornar sua empresa mais sustentável? A CIMATEC jr possui soluções de sustentabilidade que te auxiliará à economizar com recursos mais acessíveis e reduzir seus custos.",
+  "title": "Elétrica e Energia Solar em Salvador - CIMATEC Jr",
+  "description": "Elétrica e Energia Solar em Salvador. Conheça o Departamento de Elétrica e Energia Solar CIMATEC Jr. Faculdade de Poli Engenharia Especialista em Elétrica e Energia Solar em Salvador.",
+  "services": [
+   "projeto-de-instalacoes-eletricas",
+   "projeto-de-sistemas-fotovoltaicos"
+  ]
+ },
+ {
+  "slug": "gestao-e-desenvolvimento-de-negocios",
+  "name": "Gestão e Desenvolvimento de Negócios",
+  "intro": "Deseja aumentar a lucratividade do seu negócio? Ou está pensando em abrir uma empresa? A CIMATEC jr cria soluções personalizadas para gestão e desenvolvimento do seu negócio.",
+  "title": "Gestão e Desenvolvimento de Negócios em Salvador - CIMATEC Jr",
+  "description": "Gestão e Desenvolvimento de Negócios em Salvador da CIMATEC Jr. Soluções para Empresas Aumentarem suas Vendas e Lucratividade. Gestão e Desenvolvimento de Negócios em Salvador.",
+  "services": [
+   "plano-de-marketing",
+   "planejamento-estrategico",
+   "planejamento-financeiro",
+   "plano-de-negocios",
+   "estudo-de-viabilidade",
+   "dashboard-empresarial"
+  ]
+ },
+ {
+  "slug": "projetos-mecanicos",
+  "name": "Projetos Mecânicos",
+  "intro": "A CIMATEC jr realiza projetos mecânicos com qualidade superior, por meio da utilização de softwares de ponta. Dimensionamos, modelamos, simulamos e desenvolvemos produtos adequados à proposta do seu negócio. Além disso, realizamos ensaios mecânicos e prototipagem de soluções.",
+  "title": "Projetos Mecânicos em Salvador - CIMATEC Jr",
+  "description": "Projetos Mecânicos em Salvador. Conheça o Departamento de Projetos Mecânicos da CIMATEC Jr. Faculdade de Poli Engenharia Especialista em Projetos Mecânicos em Salvador.",
+  "services": [
+   "modelagem-3d",
+   "desenvolvimento-de-produtos",
+   "modelagem-2d"
+  ]
+ },
+ {
+  "slug": "quimica-ambiental-e-alimentos",
+  "name": "Química, Ambiental e Alimentos",
+  "intro": "Quer regulamentar e adequar seu empreendimento dentro da Legislação vigente? Deseja realizar um projeto de Tratamento de Efluentes e Análises Químicas? Ou adequar o seu empreendimento para uma ODS? Conheça as soluções personalizadas da CIMATEC jr nas áreas de química, ambiental e alimentos!",
+  "title": "Análise Química e Consultoria Ambiental em Salvador - CIMATEC Jr",
+  "description": "Análise Química Ambiental e Consultoria Ambiental em Salvador da CIMATEC Jr. Consultoria Ambiental e Análise Química Ambiental em Salvador.",
+  "services": [
+   "analises-quimicas",
+   "rotulagem",
+   "boas-praticas-de-fabricacao",
+   "plano-de-gerenciamento-de-residuos-solidos-pgrs",
+   "consultoria-em-engenharia-quimica",
+   "analise-de-agua"
+  ]
+ },
+ {
+  "slug": "tecnologia-e-software",
+  "name": "Tecnologia e Software",
+  "intro": "Destaque-se dos seus concorrentes, e impulsione a presença digital da sua empresa. A CIMATEC jr possui soluções personalizadas para o desenvolvimento de aplicativos, websites, sistemas web e e-commerces para alavancar suas vendas.",
+  "title": "Tecnologia e Software de Marketing para Empresas em Salvador - CIMATEC Jr",
+  "description": "Tecnologia e Software de Marketing para Empresas em Salvador da CIMATEC Jr. Aumente as Vendas da sua Empresa em Salvador com a CIMATEC Jr.",
+  "services": [
+   "sistemas-web",
+   "aplicativos-moveis",
+   "desenvolvimento-de-websites"
+  ]
+ }
+]
